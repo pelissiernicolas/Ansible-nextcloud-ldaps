@@ -2,7 +2,7 @@ nextcloud_domain: cloud.cynto.tech
 nextcloud_trusted_domains:
   - cloud.cynto.tech
   - srv-nextcloud
-  - 192.168.1.50
+  - 10.8.40.12
 
 nextcloud_admin_user: "{{ vault_nextcloud_admin_user }}"
 nextcloud_admin_password: "{{ vault_nextcloud_admin_password }}"

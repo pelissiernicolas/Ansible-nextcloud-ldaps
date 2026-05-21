@@ -1,15 +1,17 @@
 nextcloud_ldap_config_id: s01
 
 ldap_host: "ldaps://srv-ad-01.cynto.tech"
+ldap_host_backup: "ldaps://srv-ad-02.cynto.tech"
+ldap_port_backup: 639
 ldap_host_ip: "srv-ad-01.cynto.tech"
 ldap_port: 636
 ldap_base_dn: "DC=cynto,DC=tech"
-ldap_user_base_dn: "OU=Utilisateurs,DC=cynto,DC=tech"
-ldap_group_base_dn: "OU=Groupes,DC=cynto,DC=tech"
+ldap_user_base_dn: "OU=ALL_Utilisateurs,OU=Utilisateurs,DC=cynto,DC=tech"
+ldap_group_base_dn: "OU=Nextcloud-Groupes,OU=Groupes,DC=cynto,DC=tech"
 ldap_bind_dn: "svc_nextcloud@cynto.tech"
 
-ldap_login_filter: "(&(objectClass=user)(sAMAccountName=%uid))"
-ldap_user_filter: "(&(objectClass=user)(!(objectClass=computer)))"
+ldap_login_filter: "(&(objectClass=user)(sAMAccountName=%uid)(|(memberOf=CN=GG_Nextcloud_Users,OU=Nextcloud-Groupes,OU=Groupes,DC=cynto,DC=tech)(memberOf=CN=GG_Nextcloud_Admins,OU=Nextcloud-Groupes,OU=Groupes,DC=cynto,DC=tech)))"
+ldap_user_filter: "(&(objectClass=user)(|(memberOf=CN=GG_Nextcloud_Users,OU=Nextcloud-Groupes,OU=Groupes,DC=cynto,DC=tech)(memberOf=CN=GG_Nextcloud_Admins,OU=Nextcloud-Groupes,OU=Groupes,DC=cynto,DC=tech)))"
 ldap_group_filter: "(objectClass=group)"
 ldap_display_name_attr: "displayName"
 ldap_email_attr: "mail"

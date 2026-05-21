@@ -1,0 +1,5 @@
+- name: Appliquer les droits et quotas Nextcloud
+  hosts: nextcloud
+  become: true
+  roles:
+    - nextcloud_access_policy

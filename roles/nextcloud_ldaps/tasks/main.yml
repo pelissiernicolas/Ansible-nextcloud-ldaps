@@ -67,8 +67,8 @@
 - name: Forcer la résolution locale du DC AD en IPv4
   ansible.builtin.lineinfile:
     path: /etc/hosts
-    regexp: '^\s*192\.168\.1\.60\s+srv-ad-01\.cynto\.tech(\s|$)'
-    line: "192.168.1.60 srv-ad-01.cynto.tech"
+    regexp: '^\s*10\.8\.40\.10\s+srv-ad-01\.cynto\.tech(\s|$)'
+    line: "10.8.40.10 srv-ad-01.cynto.tech"
     state: present
     create: true
     owner: root
@@ -247,7 +247,9 @@
       - "{{ item.value }}"
   loop:
     - { key: "ldapHost", value: "{{ ldap_host }}" }
+    - { key: "ldapBackupHost", value: "{{ ldap_host_backup }}" }
     - { key: "ldapPort", value: "{{ ldap_port | string }}" }
+    - { key: "ldapBackupPort", value: "{{ ldap_port_backup | string }}" }
     - { key: "ldapBase", value: "{{ ldap_base_dn }}" }
     - { key: "ldapBaseUsers", value: "{{ ldap_user_base_dn }}" }
     - { key: "ldapBaseGroups", value: "{{ ldap_group_base_dn }}" }
@@ -263,6 +265,10 @@
     - { key: "ldapGroupDisplayName", value: "{{ ldap_groupname_attr }}" }
     - { key: "ldapAttributesForUserSearch", value: "{{ ldap_attributes_for_user_search }}" }
     - { key: "ldapAttributesForGroupSearch", value: "{{ ldap_attributes_for_group_search }}" }
+    - { key: "ldapGroupFilterObjectclass", value: "group" }
+    - { key: "ldapGroupMemberAssocAttr", value: "member" }
+    - { key: "useMemberOfToDetectMembership", value: "1" }
+    - { key: "ldapNestedGroups", value: "1" }
     - { key: "ldapExpertUUIDUserAttrBinary", value: "1" }
     - { key: "ldapExpertUUIDGroupAttrBinary", value: "1" }
     - { key: "ldapTLS", value: "{{ ldap_use_tls }}" }

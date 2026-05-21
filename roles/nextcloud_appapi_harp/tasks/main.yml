@@ -1,10 +1,20 @@
-- name: Installer Docker et le SDK Python Docker
-  ansible.builtin.apt:
+- name: Créer un venv Python pour Docker SDK
+  ansible.builtin.command:
+    cmd: python3 -m venv /opt/ansible-docker-venv
+    creates: /opt/ansible-docker-venv/bin/python
+
+- name: Installer Docker SDK compatible dans le venv
+  ansible.builtin.pip:
     name:
-      - docker.io
-      - python3-docker
-    state: present
-    update_cache: true
+      - docker==7.1.0
+      - requests==2.31.0
+      - urllib3==2.2.3
+    virtualenv: /opt/ansible-docker-venv
+
+- name: Supprimer le SDK Docker Ubuntu incompatible
+  ansible.builtin.apt:
+    name: python3-docker
+    state: absent
 
 - name: Démarrer et activer Docker
   ansible.builtin.service:
@@ -52,6 +62,7 @@
 
 - name: Déployer le conteneur HaRP
   community.docker.docker_container:
+    docker_host: unix:///var/run/docker.sock
     name: "{{ harp_container_name }}"
     image: "{{ harp_image }}"
     hostname: "{{ harp_container_name }}"
@@ -70,6 +81,8 @@
       HP_LOG_LEVEL: info
       HP_VERBOSE_START: "0"
       HP_TRUSTED_PROXY_IPS: "127.0.0.1/32,::1/128"
+  vars:
+    ansible_python_interpreter: /opt/ansible-docker-venv/bin/python
 
 - name: Lister les daemons AppAPI existants
   ansible.builtin.command: sudo -u www-data php {{ nextcloud_web_root }}/occ app_api:daemon:list
