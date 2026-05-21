@@ -83,6 +83,8 @@ vault_harp_shared_key: "xxx"
 vault_ldap_bind_password: "xxx"  
 vault_ad_admin_password: "xxx"  
 vault_service_account_password: "xxx"
+vault_ansible_ssh_password: "xxx"
+vault_ansible_become_password: "xxx"
 ```
 
 ### 2. Création du Vault Active Directory
