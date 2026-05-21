@@ -138,6 +138,12 @@ ansible ad -m win_ping
 ```bash
 ansible-playbook playbooks/00-site.yml --ask-vault-pass --ask-pass --ask-become-pass
 ```
+
+Note pour Ubuntu 26.0.4 LTS : utiliser la commande suivante au lieu de la commande standard ci-dessus :
+
+```bash
+ansible-playbook playbooks/00-site.yml --become-method=sudo -e "ansible_become_exe=sudo.ws" --ask-vault-pass
+```
 ## Intégration LDAP
 
 Le projet configure automatiquement :
